@@ -9,5 +9,5 @@ Links :
 * [Wikijourney's Website](https://github.com/WikiJourney/wikijourney_website)
 
 Table of contents : 
-* [API's Documentation](https://github.com/WikiJourney/wikijourney_website/wiki/API-:-Using-the-API)
-* [API: How does it work?](https://github.com/WikiJourney/wikijourney_website/wiki/API-:-How-does-it-work%3F)
+* [API's Documentation](https://github.com/WikiJourney/wikijourney_api/wiki/API-:-How-to-use-it-%3F)
+* [API: How does it work?](https://github.com/WikiJourney/wikijourney_api/wiki/API-:-How-does-it-work-%3F)
