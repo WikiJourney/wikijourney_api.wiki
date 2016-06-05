@@ -1,4 +1,4 @@
-All information about the API could be found on [this page](http:s//api.wikijourney.eu/documentation.php).
+All information about the API could be found on [this page](http://api.wikijourney.eu/documentation.php).
 
 There are no restrictions on this API, no token needed. 
 
