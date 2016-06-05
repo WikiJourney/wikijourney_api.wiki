@@ -1,13 +1,13 @@
 Last update : 05/11/2015<br/>
-Version : Beta 1.1
+Version : 1.0
 
 # Introduction
 
-WikiJourney is based on two systems: a website and a mobile application. Both use data from Wikidata and WikiVoyage; and though they do not do it exactly the same way, they are making the same requests to those websites. That's why we took the decision to separate the part of our code that's making requests to Wikidata's and Wikivoyage's API, to create our own API.
+WikiJourney is based on two systems: a website and a mobile application. Both use data from Wikidata, Wikipedia and WikiVoyage; and though they do not do it exactly the same way, they are making the same requests to those websites. That's why we took the decision to separate the part of our code that's making requests to Wikidata's and Wikivoyage's API, to create our own API.
 
-The application and the website thus send requests to a unique API, which contacts Wikidata and WikiVoyage, finds informations, checks errors, and wraps those information a nice JSON object which can be sent back.
+The application and the website thus send requests to a unique API, which contacts Wikidata, Wikipedia and WikiVoyage, finds informations, checks errors, and wraps those information a nice JSON object which can be sent back.
 
-Our API is used by our mobile application and our website, but can also be used by anyone who needs those information for a project. No token is currently (28/10/2015) needed to access the API, though we may change that in a future version.
+Our API is used by our mobile application and our website, but can also be used by anyone who needs those information for a project. No token is currently (06/06/2016) needed to access the API, though we may change that in a future version.
 
 
 #How does it work?
@@ -23,22 +23,24 @@ We make a request to the API, using file_get_contents(). We then decode the JSON
 * Coordinates (if we want to put it on a map or something)
 * Link to thumbnail (if the option is enabled)
 
-## Contacting WikiData API
-First off, we use the API from wmflabs to find POI around the user, using the file_get_contents function. We then make several simultaneous requests, using cURL. It allows us to make several calls at the same time, thus creating a faster API. In the output, we have, for each POI: 
-* ID of the Point Of Interest
+## Fetching the POIs
+First off, we call Wikipedia to find pages based on user's latitude and longitude. 
+Then, we make a call to Wikipedia with those pages to get sitelink, thumbnail and Wikidata object id.
+Using this ID, we can fetch the type id, and then the type name by calling Wikidata.
+
+Finally, in the output, we have, for each POI: 
+* Wikipedia ID of the POI
+* Wikidata ID of the POI
 * Title of the POI
 * Coordinates
+* Distance in meters from user's position
 * Link to Wikipedia's page
 * Link to page's thumbnail
 * Type name and id (for example, a cemetery will return "cemetery" and "39614"). Those are very useful to create and display markers on the map.
 
 In the end, we have an array containing those information for each POI.
 
-We have created a database to stock POI information for Beta 1.1. POI are now downloaded from Wikidata only if they aren't in the database: frequently visited places are thus faster to load. This system is similar to 'cache' information; POI are deleted every two weeks by a crontab in order to keep updated information.
-
-If you want to clone our code: the database is not necessary. The system can work without databases and without errors, simply making requests to Wikidata; but it will be slower.
-
-For more details, please refer to the source code.
+For more details, please refer to the source code, or see the technical documentation [here](http://api.wikijourney.eu/documentation.php).
 
 ## Error management
 For each step, each network call, there is an error detection. If an error occurs, the value of err_check.value in the JSON return will be 'true'; the reason for that error can be found in err_check.err_msg.
